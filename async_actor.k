@@ -1,0 +1,44 @@
+namespace async_actor;
+import std;
+import .internal.core;
+
+struct Actor {
+    alive:     bool    = true,
+    cap:       i64     = 8,
+    head:      i64     = 0,
+    tail:      i64     = 0,
+    queued:    i64     = 0,
+    processed: i64     = 0,
+    acc:       i64     = 0,
+    mailbox:   i64[16] = [0; 16],
+}
+
+fn actor_diagnostic(rc: i64) -> const u8[:] {
+    if rc == 0 { return "ok"; }
+    if rc == 1 { return "actor stopped"; }
+    if rc == 2 { return "actor mailbox full"; }
+    return "actor mailbox empty";
+}
+
+fn send_message(a: Actor&, msg: i64) -> i64 {
+    if !a.alive { return 1; }
+    if a.cap < 1 || a.cap > 16 || a.queued >= a.cap { return 2; }
+    a.mailbox[a.tail] = msg;
+    a.tail = core::ring_step(a.tail, a.cap);
+    a.queued += 1;
+    return 0;
+}
+
+fn step_one(a: Actor&) -> i64 {
+    if a.queued == 0 { return 3; }
+    let msg = a.mailbox[a.head];
+    a.head = core::ring_step(a.head, a.cap);
+    a.queued -= 1;
+    a.acc += msg;
+    a.processed += 1;
+    return 0;
+}
+
+fn stop_actor(a: Actor&) {
+    a.alive = false;
+}
