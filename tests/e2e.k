@@ -18,5 +18,9 @@ fn main() {
 
     // 03: step on empty returns 3
     assert(async_actor::step_one(a) == 3);
+
+    // 04: empty mailbox & ok diagnostics
+    assert(async_actor::actor_diagnostic(3) == "actor mailbox empty");
+    assert(async_actor::actor_diagnostic(0) == "ok");
     print("E2E OK");
 }
