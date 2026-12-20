@@ -1,4 +1,4 @@
-namespace core;
+namespace async_actor_core;
 import std;
 
 fn ring_step(idx: i64, cap: i64) -> i64 {

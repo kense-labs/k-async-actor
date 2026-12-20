@@ -1,6 +1,6 @@
 namespace async_actor;
 import std;
-import .internal.core;
+import .internal.async_actor_core;
 
 struct Actor {
     alive:     bool    = true,
@@ -24,7 +24,7 @@ fn send_message(a: Actor&, msg: i64) -> i64 {
     if !a.alive { return 1; }
     if a.cap < 1 || a.cap > 16 || a.queued >= a.cap { return 2; }
     a.mailbox[a.tail] = msg;
-    a.tail = core::ring_step(a.tail, a.cap);
+    a.tail = async_actor_core::ring_step(a.tail, a.cap);
     a.queued += 1;
     return 0;
 }
@@ -32,7 +32,7 @@ fn send_message(a: Actor&, msg: i64) -> i64 {
 fn step_one(a: Actor&) -> i64 {
     if a.queued == 0 { return 3; }
     let msg = a.mailbox[a.head];
-    a.head = core::ring_step(a.head, a.cap);
+    a.head = async_actor_core::ring_step(a.head, a.cap);
     a.queued -= 1;
     a.acc += msg;
     a.processed += 1;
