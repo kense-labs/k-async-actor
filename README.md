@@ -32,7 +32,7 @@ Import the root module in your K source file:
 import async_actor;
 ```
 
-See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering normal flows, error diagnostics, and isolated replay.
+See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering `send_message`, `step_one`, `drain_mailbox`, `stop_actor`, `restart_actor`, `mailbox_len`, and `is_alive`.
 
 ## Verification & Quality Gates
 

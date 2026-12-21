@@ -1,6 +1,6 @@
 package {
     name = "async_actor"
-    version = "0.1.3"
+    version = "0.2.0"
     license = "MIT"
     edition = "2026"
     description = "K0158 K 消息驱动实体 (基础库 / 并发调度)"

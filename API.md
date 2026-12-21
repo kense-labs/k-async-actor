@@ -3,8 +3,14 @@
 建议导入名为 `async_actor`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-send_message(input, options) -> Result
-actor_diagnostic(error) -> Diagnostic
+send_message(a: Actor&, msg: i64) -> i64
+step_one(a: Actor&) -> i64
+drain_mailbox(a: Actor&) -> i64
+stop_actor(a: Actor&)
+restart_actor(a: Actor&)
+mailbox_len(a: Actor&) -> i64
+is_alive(a: Actor&) -> bool
+actor_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

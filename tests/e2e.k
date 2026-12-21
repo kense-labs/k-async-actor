@@ -22,5 +22,12 @@ fn main() {
     // 04: empty mailbox & ok diagnostics
     assert(async_actor::actor_diagnostic(3) == "actor mailbox empty");
     assert(async_actor::actor_diagnostic(0) == "ok");
+
+    // 05: restart, mailbox_len, is_alive, drain_mailbox
+    assert(!async_actor::is_alive(a));
+    async_actor::restart_actor(a);
+    assert(async_actor::is_alive(a) && async_actor::mailbox_len(a) == 0);
+    assert(async_actor::send_message(a, 10) == 0 && async_actor::send_message(a, 20) == 0);
+    assert(async_actor::mailbox_len(a) == 2 && async_actor::drain_mailbox(a) == 2 && a.acc == 30 && a.processed == 2);
     print("E2E OK");
 }
