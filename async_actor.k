@@ -13,25 +13,25 @@ struct Actor {
     mailbox:   i64[16] = [0; 16],
 }
 
-fn actor_diagnostic(rc: i64) -> const u8[:] {
+inline fn actor_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "actor stopped"; }
     if rc == 2 { return "actor mailbox full"; }
     return "actor mailbox empty";
 }
 
-fn send_message(a: Actor&, msg: i64) -> i64 {
+inline fn send_message(a: Actor&, msg: i64) -> i64 {
     if !a.alive { return 1; }
     if a.cap < 1 || a.cap > 16 || a.queued >= a.cap { return 2; }
-    a.mailbox[a.tail] = msg;
+    a.mailbox[(a.tail) & 15] = msg;
     a.tail = async_actor_core::ring_step(a.tail, a.cap);
     a.queued += 1;
     return 0;
 }
 
-fn step_one(a: Actor&) -> i64 {
+inline fn step_one(a: Actor&) -> i64 {
     if a.queued == 0 { return 3; }
-    let msg = a.mailbox[a.head];
+    let msg = a.mailbox[(a.head) & 15];
     a.head = async_actor_core::ring_step(a.head, a.cap);
     a.queued -= 1;
     a.acc += msg;
@@ -39,6 +39,6 @@ fn step_one(a: Actor&) -> i64 {
     return 0;
 }
 
-fn stop_actor(a: Actor&) {
+inline fn stop_actor(a: Actor&) {
     a.alive = false;
 }
