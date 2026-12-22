@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `0e64c17e76c79bbf246d610cf57127b410352373`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `c8e2babdc396abadd2a4b38269baaca59c635692`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为有界信箱消息驱动实体(Actor)，停止后拒收新消息，满信箱触发背压拒绝，单步调度按 FIFO 消费消息更新内部状态。
-- [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 6 个，为假的有 18 个。
+- [独立判据及枚举](model.k) 生成 25 个观察值，期望为真的有 7 个，为假的有 18 个。
 - 输入边界为实体存活/停止状态、信箱容量 1..3 与当前积压消息数组合，验证发送判定与单步消费状态累计。
-- 契约文件 SHA-256 为 `a8223e5c7606810332f65378b735112721aa39f7cd2d08c812f3b68567ea42ed`。
+- 契约文件 SHA-256 为 `28dfc8f6b52fc055323febb214ede1a6ec07de253af95c2d8d2adc6bccc1590e`。
 
 ## 结果
 
 ```text
-states: 47 generated, 24 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=23 Evaluate=23
-VERDICT: PASS
 states: 49 generated, 25 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=24 Evaluate=24
+VERDICT: PASS
+states: 51 generated, 26 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=25 Evaluate=25
 VERDICT: PASS
 ```
 
